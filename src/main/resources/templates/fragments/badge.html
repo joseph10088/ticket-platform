@@ -1,0 +1,5 @@
+<span th:fragment="badge(text)"
+      th:text="${text}"
+      class="badge"
+      th:classappend="${text} == 'Da Fare' ? text-bg-danger : (${text} == 'In Corso' ?  text-bg-warning : (${text} == 'Completato' ? text-bg-success))">
+    </span>

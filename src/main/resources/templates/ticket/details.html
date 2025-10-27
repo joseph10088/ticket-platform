@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <title>Home</title>
+</head>
+<body>
+    <header>
+        <nav th:replace="~{/fragments/navbar :: navbar('home')}"></nav>
+    </header>
+    <main>
+        <div th:object="${ticket}" class="container mt-5 mb-5">
+            <h1 th:text="*{name}"></h1>
+            <div class="row">
+                <div class="col-8">
+                    <dt>Name</dt>
+                    <dd th:text="*{name}"></dd>
+                    <dt>Date</dt>
+                    <dd th:text="*{date}"></dd>
+                    <dt>Assigned To</dt>
+                    <dd th:text="|*{account.name} *{account.surname}|"></dd>
+                    <dt>Notes</dt>
+                    <dd th:each="note : *{notes}" th:text="|Author: ${note.author.name} ${note.author.surname} - note: ${note.content}|"></dd>
+                    <div>
+                        <form method="post" th:action="@{/ticket/addNote/{id}(id=${id})}">
+                            <textarea class="form-control" name="content" id="content" placeholder="Add Note"></textarea>
+                            <button type="submit" class="btn btn-primary mt-3">Add Note</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="col-4">
+                    <dt>Category</dt>
+                    <dd th:text="*{category.name}"></dd>
+                    <dt>Description</dt>
+                    <dd th:text="*{category.description}"></dd>
+                    <div>
+                        <form method="post" th:action="@{/ticket/updateState/{id}(id=*{id})}">
+                        <labe class="form-label" for="state">State</label>
+                        <select class="form-select" name="state" id="state" th:field="*{state}" th:errorClass="is-invalid">
+                            <option value="Da Fare">Da Fare</option>
+                            <option value="In Corso">In Corso</option>
+                            <option value="Completato">Completato</option>
+                        </select>
+                        <div th:if="${#fields.hasErrors('state')}"
+                            class="invalid-feedback d-block"
+                            th:errors="*{state}">
+                        </div>
+                        <button type="submit" class="btn btn-primary mt-3">Save</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
